@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<!--
+  Onboarding Checklists — onboarding, offboarding and compliance checklists with sign-offs and certificate expiry alerts, in your browser. Works offline. Nothing is uploaded.
+
+  MIT License
+  Copyright (c) 2026 Instant Solver Lab
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions
+  of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+  TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>Onboarding Checklists — offline HR checklists</title>
+<meta name="description" content="Onboarding, offboarding and compliance checklists with due dates, signatures, attachments and certificate expiry alerts. Free, private, works offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b5bdb'/%3E%3Cpath d='M9 10l2.5 2.5L16 8M9 19l2.5 2.5L16 17M19 11h5M19 20h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{--bg:#f5f6f8;--ink:#1d2330;--muted:#667085;--line:#e3e6eb;--line2:#eef0f3;--accent:#3b5bdb;--accent-soft:#edf2ff;--red:#c92a2a;--radius:10px;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);font-size:14px;line-height:1.45;color:var(--ink);background:var(--bg)}
+h1{font-size:22px;margin:0} h2{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:12px} .nowrap{white-space:nowrap} .r{text-align:right} .grow{flex:1}
+[hidden]{display:none!important}
+kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+
+.top{display:flex;align-items:center;gap:16px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
+.brand-mark{width:34px;height:34px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:26px;height:26px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2}.brand-txt span{font-size:11px;color:var(--muted)}
+#nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+#nav a{display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+#nav a:hover{color:var(--ink)}
+#nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+#hdr-timer{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--accent-soft);border:1px solid #bac8ff;border-radius:20px;padding:4px 4px 4px 12px;cursor:pointer;max-width:330px;flex:none}
+#hdr-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;font-size:13px}
+#hdr-time{font-variant-numeric:tabular-nums}
+#hdr-stop{border:0;background:var(--red);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:11px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#e03131;animation:pulse 1.4s infinite;flex:none}
+@keyframes pulse{50%{opacity:.25}}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;min-width:0}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--line2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#2f4ac0}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger-text{color:var(--red)}
+.link{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:inherit}
+.link:hover{text-decoration:underline}
+.ib{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 7px;border-radius:6px;font-size:12.5px}
+.ib:hover{background:var(--line2);color:var(--ink)}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+.tbl th.r{text-align:right}
+.tbl td{padding:8px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+
+/* forms */
+.fl{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;margin-bottom:12px}
+.fl input,.fl select,.fl textarea{font:inherit;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+.fl input:disabled{background:var(--line2);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 12px}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer;margin-bottom:8px}
+.check input{accent-color:var(--accent)}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.cl input{position:absolute;opacity:0}
+.cl span{display:block;width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cl input:checked+span{box-shadow:0 0 0 2px var(--ink)}
+.err{color:var(--red);min-height:18px;font-size:13px}
+
+#modal{position:fixed;inset:0;background:rgba(16,24,40,.38);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:8vh 14px 14px;overflow:auto}
+#modal.show{display:flex}
+.dlg{background:#fff;border-radius:12px;padding:18px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dlg h2{font-size:17px;margin-bottom:14px}
+.dlg-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;align-items:center}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 30px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1d2330;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;max-width:min(560px,92vw);z-index:70;font-size:13.5px}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#print-root{display:none}
+
+/* app */
+.nb{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;margin-left:6px;line-height:17px}
+.hero{padding:34px;text-align:center;max-width:720px;margin:30px auto}.hero h1{font-size:26px;margin-bottom:10px}.hero p{max-width:560px;margin:0 auto 20px}.hero .actions{justify-content:center}
+.sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
+.sum-v{font-size:26px;font-weight:700}.sum-l{font-size:12.5px;color:var(--muted)}
+.sum.red{border-color:#ffc9c9;background:#fff5f5}.sum.red .sum-v{color:var(--red)}
+.sum.amber{border-color:#ffe066;background:#fffbeb}.sum.amber .sum-v{color:#b45309}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+.trow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}.trow:last-child{border-bottom:0}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:8px;color:inherit;text-decoration:none}.lrow:hover{background:var(--line2)}
+.tmain{flex:1;min-width:0}.ttl{font-weight:600;overflow-wrap:anywhere}.tmeta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}
+.tmeta a{color:var(--accent);text-decoration:none}
+.tnote{font-size:12.5px;color:#5c6370;background:#f8f9fb;border-left:3px solid var(--line);padding:4px 8px;margin-top:6px;border-radius:0 6px 6px 0}
+.pct{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pbar{display:block;height:6px;background:var(--line2);border-radius:4px;overflow:hidden;margin-top:6px;min-width:60px}.pbar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.mini{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mini .pbar{width:90px;margin:0}
+.tick{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #c5cbd4;background:#fff;cursor:pointer;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;padding:0}
+.tick:hover{border-color:var(--accent)}.tick.on{background:#2f9e44;border-color:#2f9e44}
+.due{font-size:12px;white-space:nowrap;border-radius:6px;padding:1px 7px;background:var(--line2);color:#475467}
+.due.overdue{background:#fff0f0;color:var(--red);font-weight:600}.due.soon{background:#fff8e1;color:#a15c00;font-weight:600}.due.done{background:#ebfbee;color:#2b8a3e}.due.ok{background:#ebfbee;color:#2b8a3e}
+.own{font-size:11.5px;font-weight:600;border-radius:5px;padding:0 6px;background:#f1f3f5;color:#495057}
+.own-hr{background:#f3f0ff;color:#6741d9}.own-manager{background:#e7f5ff;color:#1971c2}.own-employee{background:#fff4e6;color:#d9480f}.own-it{background:#e6fcf5;color:#0c8599}.own-payroll{background:#f4fce3;color:#5c940d}.own-safety{background:#fff5f5;color:#c92a2a}
+.sig-need{color:#a15c00;font-size:12px}.signed{color:#2b8a3e;font-size:12px}
+.cicon{width:24px;text-align:center}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:hsl(var(--h) 55% 92%);color:hsl(var(--h) 45% 32%);display:grid;place-items:center;font-weight:700;font-size:13px}
+.filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.filterbar input[type=search]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:260px;flex:1;max-width:420px;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{font:inherit;border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:13px}.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.card.flush{padding:0;overflow:hidden}.card.flush .tbl th:first-child,.card.flush .tbl td:first-child{padding-left:16px}.pad{padding:16px;margin:0}
+.tbl tr[data-href]{cursor:pointer}.tbl tr[data-href]:hover{background:#fafbff}
+.pname{display:flex;align-items:center;gap:10px}
+.empty{text-align:center;padding:30px}
+.back{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:10px;font-weight:600}
+.phead{display:flex;gap:16px;align-items:flex-start}.phead .av{width:56px;height:56px;font-size:20px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13px}.facts b{color:var(--muted);font-weight:600;margin-right:4px}
+.pnotes{margin:8px 0 0;font-size:13px;white-space:pre-wrap}
+.vcol{flex-direction:column;align-items:stretch}
+.tag{font-size:11px;background:var(--line2);color:var(--muted);border-radius:5px;padding:2px 7px;vertical-align:middle;font-weight:600}
+.page-head h2{margin:8px 0 0}
+.list{padding:0;overflow:hidden}.list.closed{opacity:.7}
+.lhead{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line);background:#fafbfc}
+.lhead h3{margin:0 0 2px;font-size:15px}.lhead .pbar{max-width:320px}
+.kind{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:700}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line2)}.task:last-child{border-bottom:0}
+.task .tick{margin-top:1px}.task .tmain{cursor:pointer}
+.task.done .ttl{color:var(--muted);text-decoration:line-through;text-decoration-color:#adb5bd}
+.task.overdue{background:#fffafa}
+.task .more{flex:none;opacity:.6}.task:hover .more{opacity:1}
+.dlg.wide{max-width:640px}
+.sig{border:1px dashed #b8c0cc;border-radius:10px;padding:8px;background:#fcfcfd}
+#sigpad{width:100%;height:auto;aspect-ratio:56/15;background:#fff;border-radius:6px;touch-action:none;cursor:crosshair;border-bottom:1px solid #ced4da}
+.sigbar{display:flex;gap:8px;margin:6px 0 2px}.sigbar input{flex:1;font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+.sigview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.sigview img{max-height:56px;max-width:220px}
+#sigbox{margin-bottom:12px}
+.files{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:4px 0 10px}
+.file{display:flex;gap:10px;align-items:center}
+.btn.sm{padding:5px 10px;font-size:13px}
+.quick{margin:-6px 0 12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.tcard{color:inherit;text-decoration:none;margin:0}.tcard:hover{border-color:var(--accent)}.tcard h3{margin:4px 0 6px;font-size:15px}
+.disclaimer{max-width:760px}
+.ted{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ted-h,.ted-r{display:grid;grid-template-columns:56px minmax(0,1fr) 110px 150px 40px 34px;gap:8px;align-items:start}
+.ted-h{font-size:12px;color:var(--muted);font-weight:600;padding:0 0 2px}
+.ted-r{padding:8px 0;border-top:1px solid var(--line2)}
+.ted-r input:not([type=checkbox]),.ted-r select{font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%;background:#fff}
+.ted-r .tnotes{margin-top:4px;font-size:12.5px;color:#5c6370;border-style:dashed}
+.ted-r input[type=checkbox]{width:18px;height:18px;margin-top:8px;accent-color:var(--accent)}
+.mv{display:flex}.mv .ib{padding:4px 5px}
+.dd{display:flex;flex-direction:column;gap:2px}
+@media (max-width:780px){
+  .top{flex-wrap:wrap;gap:0 10px;padding:6px 12px 0}
+  .brand-txt span{display:none}
+  #nav{order:3;width:100%;min-height:42px}
+  main{padding:14px 12px 30px}
+  .sum-row{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr}
+  .hide-s{display:none}
+  .grid3{grid-template-columns:1fr 1fr}.grid3 .fl:first-child{grid-column:1/-1}
+  .phead{flex-wrap:wrap}.phead .actions{flex-direction:row;width:100%}
+  .lhead{flex-direction:column}
+  .ted-h{display:none}
+  .ted-r{grid-template-columns:1fr 1fr;grid-template-areas:"t t" "o d" "m s"}
+  .ted-r>div:first-of-type{grid-column:1/-1}
+  .filterbar input[type=search]{min-width:0}
+  .trow{flex-wrap:wrap}.trow .due{margin-left:34px}
+  .hero{padding:22px;margin:10px auto}
+}
+@media print{
+  body{background:#fff}
+  .top,main,.foot,#modal,#toast{display:none!important}
+  #print-root{display:block;font-size:11.5px;color:#000}
+  .ps{page-break-after:always}.ps:last-child{page-break-after:auto}
+  .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
+  .ph h1{font-size:19px;margin:0}.pco{font-size:12px;font-weight:700;color:#444}
+  .pmeta{border-collapse:collapse;margin-bottom:12px}.pmeta td{padding:2px 16px 2px 0}
+  .ptasks{width:100%;border-collapse:collapse}.ptasks th,.ptasks td{border:1px solid #bbb;padding:5px 6px;text-align:left;vertical-align:top}.ptasks th{background:#f1f3f5}
+  .ptasks img{max-height:34px;max-width:130px}.ptasks .c{text-align:center;font-size:14px}
+  .ptasks tr{page-break-inside:avoid}
+  .pc{color:#555;font-size:10.5px}.sigline{border-bottom:1px solid #555;height:26px;width:120px}
+  .psign{width:100%;margin-top:44px;border-collapse:separate;border-spacing:24px 0}.psign td{border-top:1px solid #000;padding-top:4px;width:50%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/dash"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M9 10l2.5 2.5L16 8M9 19l2.5 2.5L16 17M19 11h5M19 20h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-txt"><b>Onboarding Checklists</b><span>Private. Works offline.</span></span></a>
+  <nav id="nav"><a href="#/dash" data-v="dash">Overview <span class="nb" hidden></span></a><a href="#/people" data-v="people">People</a><a href="#/certs" data-v="certs">Certificates</a><a href="#/templates" data-v="templates">Templates</a><a href="#/settings" data-v="settings">Settings</a></nav>
+</header>
+<main id="main"></main>
+<footer class="foot">Onboarding Checklists keeps everything in this browser on this device. Nothing is uploaded. Free and open source (MIT). The starter templates are general guidance, not legal advice.</footer>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print-root"></div>
+<script>'use strict';
+/* ============================================================
+   Onboarding Checklists — onboarding, offboarding and compliance
+   checklists with sign-offs and certificate expiry alerts, offline.
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const DAY = 86400000;
+const OWNERS = ['HR', 'Manager', 'Employee', 'IT', 'Payroll', 'Safety'];
+const KINDS = { onboarding: 'Onboarding', offboarding: 'Offboarding', compliance: 'Compliance', training: 'Training', other: 'Other' };
+
+/* ---------------- dates ---------------- */
+const p2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const parseYmd = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const daysBetween = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / DAY); // b - a
+const fmtDate = (s, o = { month: 'short', day: 'numeric', year: 'numeric' }) => s ? parseYmd(s).toLocaleDateString(undefined, o) : '';
+const fmtTs = t => t ? new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+function rel(s) { const n = daysBetween(today(), s); if (n === 0) return 'today'; if (n === 1) return 'tomorrow'; if (n === -1) return 'yesterday'; return n > 0 ? `in ${n} days` : `${-n} days ago`; }
+function offsetLabel(n, kind) { const anchor = kind === 'offboarding' ? 'last day' : kind === 'onboarding' ? 'start' : 'start of checklist'; if (!n) return `On ${anchor === 'start' ? 'day 1' : anchor}`; return `${Math.abs(n)} day${Math.abs(n) === 1 ? '' : 's'} ${n < 0 ? 'before' : 'after'} ${anchor}`; }
+
+/* ---------------- storage ---------------- */
+let S = null;
+const defaultState = () => ({ v: 1, people: [], templates: [], lists: [], certs: [], settings: { company: '', me: '', region: /US$/.test(navigator.language) ? 'US' : 'CA', alert: 60 }, seeded: false });
+const Store = {
+  db: null,
+  async open() { if (!('indexedDB' in window)) return; this.db = await new Promise(r => { const q = indexedDB.open('onboarding-checklists', 1); q.onupgradeneeded = () => { q.result.createObjectStore('kv'); q.result.createObjectStore('files'); }; q.onsuccess = () => r(q.result); q.onerror = () => r(null); q.onblocked = () => r(null); }); },
+  mem: new Map(),
+  req(store, mode, fn) { return new Promise(res => { const t = this.db.transaction(store, mode), r = fn(t.objectStore(store)); t.oncomplete = () => res(r ? r.result : true); t.onerror = () => res(null); t.onabort = () => res(null); }); },
+  async get() { if (!this.db) { try { return JSON.parse(localStorage.getItem('onboarding-checklists') || 'null'); } catch (e) { return null; } } return this.req('kv', 'readonly', s => s.get('state')); },
+  async put(v) { if (!this.db) { try { localStorage.setItem('onboarding-checklists', JSON.stringify(v)); return true; } catch (e) { return false; } } return !!(await this.req('kv', 'readwrite', s => { s.put(v, 'state'); })); },
+  async putFile(f) { if (!this.db) { this.mem.set(f.id, f); return true; } return !!(await this.req('files', 'readwrite', s => { s.put(f, f.id); })); },
+  async getFile(id) { if (!this.db) return this.mem.get(id); return this.req('files', 'readonly', s => s.get(id)); },
+  async delFile(id) { if (!this.db) return this.mem.delete(id); return this.req('files', 'readwrite', s => { s.delete(id); }); },
+  async allFiles() { if (!this.db) return [...this.mem.values()]; return this.req('files', 'readonly', s => s.getAll()); },
+};
+let saveT = null, bc = null;
+function persistNow() { clearTimeout(saveT); saveT = null; return Store.put(S).then(ok => { if (!ok) toast('Could not save. Your browser storage may be full.', 5000); else if (bc) bc.postMessage('changed'); }); }
+function save() { clearTimeout(saveT); saveT = setTimeout(persistNow, 200); }
+function commit() { clearTimeout(saveT); saveT = setTimeout(persistNow, 200); render(); }
+function migrate(s) { const d = defaultState(); s = s || d; s.settings = { ...d.settings, ...(s.settings || {}) }; for (const k of ['people', 'templates', 'lists', 'certs']) if (!Array.isArray(s[k])) s[k] = []; return s; }
+
+/* ---------------- built-in templates ---------------- */
+const T = (title, owner, due, notes = '', sign = false) => ({ id: uid(), title, owner, due, notes, sign });
+function starterTemplates() {
+  return [
+    { id: uid(), name: 'New hire onboarding (Canada)', kind: 'onboarding', region: 'CA', builtin: true, tasks: [
+      T('Offer letter signed and returned', 'HR', -7, '', true),
+      T('Collect TD1 forms: federal and provincial or territorial', 'Payroll', -5, 'Quebec employees fill in the provincial TP-1015.3-V instead of a provincial TD1.'),
+      T('Record Social Insurance Number and confirm identity', 'Payroll', -5, 'If the SIN starts with 9, record its expiry date in the certificates section so it gets flagged.'),
+      T('Direct deposit details and emergency contacts on file', 'Payroll', -5),
+      T('Email, accounts and equipment ready', 'IT', -2),
+      T('Welcome, tour and introductions', 'Manager', 0),
+      T('Health and safety orientation', 'Safety', 0, 'Cover the right to know, participate and refuse unsafe work, the hazards of the job, emergency procedures and first aid, and who the safety representative or committee is. Your province sets what must be covered.', true),
+      T('Give the employment standards information your province requires', 'HR', 0, 'Some provinces require a poster or information sheet to be given to new employees. Check your province.'),
+      T('Read and sign policies: code of conduct, harassment and violence prevention, privacy, computer use', 'Employee', 1, '', true),
+      T('WHMIS training, if the job involves hazardous products', 'Safety', 5, '', true),
+      T('Enrol in benefits', 'HR', 7),
+      T('Training plan agreed for the first 90 days', 'Manager', 5),
+      T('30-day check-in', 'Manager', 30),
+      T('End of probation review', 'Manager', 85, 'Probation length depends on your contract, policy and province.', true),
+    ] },
+    { id: uid(), name: 'New hire onboarding (United States)', kind: 'onboarding', region: 'US', builtin: true, tasks: [
+      T('Offer letter signed and returned', 'HR', -7, '', true),
+      T('Form I-9, Section 1 completed by the employee', 'Employee', 0, 'Must be completed no later than the first day of work.', true),
+      T('Form I-9, Section 2: examine identity and work authorization documents', 'HR', 3, 'Due within 3 business days of the first day of work. The date here counts calendar days, so move it earlier if a weekend falls in between.', true),
+      T('E-Verify case created, if your company uses E-Verify', 'HR', 3),
+      T('Form W-4 and the state withholding form, if your state has one', 'Payroll', 0),
+      T('Direct deposit details and emergency contacts on file', 'Payroll', 0),
+      T('Report the new hire to the state new hire registry', 'HR', 14, 'Federal law requires reporting within 20 days of hire. Some states require it sooner.'),
+      T('Email, accounts and equipment ready', 'IT', -2),
+      T('Welcome, tour and introductions', 'Manager', 0),
+      T('Safety orientation and emergency procedures', 'Safety', 0, 'Include hazard communication training if the job involves hazardous chemicals.', true),
+      T('Read and sign handbook and policies: code of conduct, anti-harassment, computer use', 'Employee', 1, '', true),
+      T('Benefits enrolment', 'HR', 14, 'Check your plan for the enrolment window.'),
+      T('Training plan agreed for the first 90 days', 'Manager', 5),
+      T('30-day check-in', 'Manager', 30),
+      T('90-day review', 'Manager', 90, '', true),
+    ] },
+    { id: uid(), name: 'Offboarding', kind: 'offboarding', region: '', builtin: true, tasks: [
+      T('Resignation or termination confirmed in writing, last day agreed', 'HR', -14, '', true),
+      T('Handover plan for work, files and clients', 'Manager', -7),
+      T('Exit interview', 'HR', -1),
+      T('Equipment, keys and access cards returned', 'Manager', 0, '', true),
+      T('Accounts, email and building access turned off', 'IT', 0),
+      T('Final pay, including any vacation pay owed', 'Payroll', 0, 'Your province or state sets the deadline for final pay.'),
+      T('Canada: issue the Record of Employment (ROE)', 'Payroll', 3, 'File it through ROE Web by the Service Canada deadline.'),
+      T('Benefits end date sent to the insurer; US: COBRA notice if it applies', 'HR', 7),
+      T('Forwarding address recorded for the T4 or W-2', 'Payroll', 0),
+    ] },
+    { id: uid(), name: 'Contractor onboarding', kind: 'onboarding', region: '', builtin: true, tasks: [
+      T('Contract or statement of work signed', 'HR', -5, '', true),
+      T('Confidentiality agreement signed', 'Employee', -5, '', true),
+      T('Tax details: GST/HST number (Canada) or Form W-9 (US)', 'Payroll', -3),
+      T('Proof of insurance on file, if required', 'HR', -3, 'Record the expiry date in the certificates section.'),
+      T('Payment details and invoicing instructions', 'Payroll', 0),
+      T('Limited accounts and access set up', 'IT', 0),
+      T('Site safety orientation, if working on site', 'Safety', 0, '', true),
+      T('Plan to remove access at contract end', 'IT', 0),
+    ] },
+    { id: uid(), name: 'Annual compliance review', kind: 'compliance', region: '', builtin: true, tasks: [
+      T('Re-sign the code of conduct', 'Employee', 0, '', true),
+      T('Harassment and violence prevention refresher', 'Employee', 14, '', true),
+      T('Privacy and data security refresher', 'Employee', 14),
+      T('Safety refresher for the job’s hazards', 'Safety', 30, '', true),
+      T('Check that certificates and licences are current', 'HR', 7),
+      T('Emergency contacts and address confirmed', 'Employee', 7),
+      T('Job description reviewed', 'Manager', 30),
+    ] },
+  ];
+}
+
+/* ---------------- lookups ---------------- */
+const person = id => S.people.find(p => p.id === id);
+const tpl = id => S.templates.find(t => t.id === id);
+const list = id => S.lists.find(l => l.id === id);
+const listsOf = pid => S.lists.filter(l => l.personId === pid);
+const certsOf = pid => S.certs.filter(c => c.personId === pid);
+const progress = l => { const n = l.tasks.length, d = l.tasks.filter(t => t.done).length; return { n, d, pct: n ? Math.round(d / n * 100) : 0 }; };
+function taskState(t) { if (t.done) return 'done'; if (!t.due) return 'open'; const n = daysBetween(today(), t.due); return n < 0 ? 'overdue' : n <= 7 ? 'soon' : 'open'; }
+function certState(c) { if (!c.expires) return 'ok'; const n = daysBetween(today(), c.expires); return n < 0 ? 'expired' : n <= (+S.settings.alert || 60) ? 'soon' : 'ok'; }
+const activePeople = () => S.people.filter(p => !p.archived);
+function openTasks() { const out = []; for (const l of S.lists) { const p = person(l.personId); if (!p || p.archived || l.closed) continue; for (const t of l.tasks) if (!t.done) out.push({ t, l, p }); } return out.sort((a, b) => (a.t.due || '9999').localeCompare(b.t.due || '9999')); }
+
+/* ---------------- UI helpers ---------------- */
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+function download(name, data, type) { const blob = data instanceof Blob ? data : new Blob([data], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function csvCell(v) { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+const toCSV = rows => '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+function modal(html, onMount, onCancel, wide) {
+  const m = $('#modal'); m.innerHTML = `<div class="dlg ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div>`; m.classList.add('show');
+  const close = () => { m.classList.remove('show'); m.innerHTML = ''; m.onclick = null; modal.cancel = null; };
+  modal.cancel = () => { close(); onCancel && onCancel(); };
+  m.onclick = e => { if (e.target === m || e.target.closest('[data-close]')) modal.cancel(); };
+  onMount && onMount(m.firstElementChild, close);
+  const f = m.querySelector('input:not([type=hidden]):not([type=checkbox]),select,textarea'); f && setTimeout(() => f.focus(), 30);
+  return close;
+}
+function confirmBox(text, ok = 'Delete') { return new Promise(res => modal(`<p>${text}</p><div class="dlg-btns"><button class="btn" data-close>Cancel</button><button class="btn danger" id="cf-ok">${esc(ok)}</button></div>`, (d, close) => { $('#cf-ok', d).onclick = () => { close(); res(true); }; }, () => res(false))); }
+const ownerChip = o => `<span class="own own-${esc(String(o).toLowerCase())}">${esc(o)}</span>`;
+const bar = pct => `<span class="pbar"><i style="width:${pct}%"></i></span>`;
+function dueBadge(t) { const st = taskState(t); if (st === 'done') return `<span class="due done">Done ${fmtTs(t.done)}</span>`; if (!t.due) return ''; return `<span class="due ${st}" title="${fmtDate(t.due)}">${st === 'overdue' ? 'Overdue · ' : ''}${fmtDate(t.due, { month: 'short', day: 'numeric' })} <span class="muted">(${rel(t.due)})</span></span>`; }
+const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+const avatar = p => `<span class="av" style="--h:${[...p.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}">${esc(initials(p.name))}</span>`;
+const fmtSize = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+
+/* ---------------- routing ---------------- */
+const VIEWS = { dash: viewDash, people: viewPeople, person: viewPerson, templates: viewTemplates, template: viewTemplate, certs: viewCerts, settings: viewSettings };
+const UI = { q: '', show: 'active', certFilter: 'all' };
+function route() { const h = location.hash.replace(/^#\/?/, '').split('/'); return { v: VIEWS[h[0]] ? h[0] : 'dash', id: h[1] || '' }; }
+function go(v, id) { location.hash = '#/' + v + (id ? '/' + id : ''); }
+function render() {
+  if (!S) return;
+  const r = route(); const nav = { person: 'people', template: 'templates' }[r.v] || r.v;
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === nav));
+  const main = $('#main');
+  if (main.contains(document.activeElement) && document.activeElement.matches('input[type=text],input:not([type]),textarea,input[type=search],input[type=number]') && render.keep) return;
+  const y = window.scrollY; main.innerHTML = VIEWS[r.v](r.id); if (render.sameView === r.v + r.id) window.scrollTo(0, y); render.sameView = r.v + r.id;
+  const od = openTasks().filter(x => taskState(x.t) === 'overdue').length + S.certs.filter(c => certState(c) === 'expired' && person(c.personId) && !person(c.personId).archived).length;
+  const badge = $('#nav a[data-v=dash] .nb'); badge.textContent = od || ''; badge.hidden = !od;
+}
+
+/* ---------------- dashboard ---------------- */
+function viewDash() {
+  if (!S.people.length) return `<div class="hero card"><h1>Keep every new hire, leaver and certificate on track</h1><p class="muted">Add a person, give them a checklist from a template, and tick tasks off as they happen. Due dates are worked out from their start or last day. Everything stays in this browser.</p><div class="actions"><button class="btn primary" onclick="personModal()">Add a person</button><button class="btn" onclick="loadSample()">Try it with sample data</button><a class="btn" href="#/templates">See the templates</a></div></div>`;
+  const ot = openTasks(), over = ot.filter(x => taskState(x.t) === 'overdue'), soon = ot.filter(x => taskState(x.t) === 'soon');
+  const certAlerts = S.certs.filter(c => { const p = person(c.personId); return p && !p.archived && certState(c) !== 'ok'; }).sort((a, b) => a.expires.localeCompare(b.expires));
+  const open = S.lists.filter(l => !l.closed && person(l.personId) && !person(l.personId).archived && progress(l).pct < 100);
+  const row = ({ t, l, p }) => `<div class="trow ${taskState(t)}"><button class="tick" data-tick="${l.id}:${t.id}" aria-label="Mark done"></button><div class="tmain"><div class="ttl">${esc(t.title)}${t.sign ? ' <span class="sig-need" title="Needs a signature">✍</span>' : ''}</div><div class="tmeta"><a href="#/person/${p.id}">${esc(p.name)}</a> · ${esc(l.name)} · ${ownerChip(t.owner)}</div></div>${dueBadge(t)}</div>`;
+  return `<div class="page-head"><h1>Overview</h1><div class="actions"><button class="btn" onclick="personModal()">Add a person</button><button class="btn" onclick="exportTasksCSV()">Export tasks (CSV)</button></div></div>
+  <div class="sum-row"><div class="sum ${over.length ? 'red' : ''}"><div class="sum-v">${over.length}</div><div class="sum-l">Overdue tasks</div></div><div class="sum ${soon.length ? 'amber' : ''}"><div class="sum-v">${soon.length}</div><div class="sum-l">Due in the next 7 days</div></div><div class="sum"><div class="sum-v">${open.length}</div><div class="sum-l">Open checklists</div></div><div class="sum ${certAlerts.length ? 'amber' : ''}"><div class="sum-v">${certAlerts.length}</div><div class="sum-l">Certificates expired or expiring</div></div></div>
+  <div class="cols"><div>
+    <div class="card"><h2>Needs attention</h2>${over.length + soon.length ? [...over, ...soon].slice(0, 40).map(row).join('') : '<p class="muted">Nothing overdue or due this week.</p>'}${over.length + soon.length > 40 ? `<p class="muted small">Showing 40 of ${over.length + soon.length}.</p>` : ''}</div>
+    ${certAlerts.length ? `<div class="card"><h2>Certificates</h2>${certAlerts.map(c => { const p = person(c.personId); return `<div class="trow ${certState(c) === 'expired' ? 'overdue' : 'soon'}"><span class="cicon">🎓</span><div class="tmain"><div class="ttl">${esc(c.name)}</div><div class="tmeta"><a href="#/person/${p.id}">${esc(p.name)}</a></div></div><span class="due ${certState(c) === 'expired' ? 'overdue' : 'soon'}">${certState(c) === 'expired' ? 'Expired' : 'Expires'} ${fmtDate(c.expires, { month: 'short', day: 'numeric', year: 'numeric' })} <span class="muted">(${rel(c.expires)})</span></span></div>`; }).join('')}</div>` : ''}
+  </div><div>
+    <div class="card"><h2>Open checklists</h2>${open.length ? open.sort((a, b) => progress(a).pct - progress(b).pct).map(l => { const p = person(l.personId), g = progress(l); return `<a class="lrow" href="#/person/${p.id}">${avatar(p)}<div class="tmain"><div class="ttl">${esc(p.name)}</div><div class="tmeta">${esc(l.name)}</div>${bar(g.pct)}</div><span class="pct">${g.d}/${g.n}</span></a>`; }).join('') : '<p class="muted">No open checklists.</p>'}</div>
+  </div></div>`;
+}
+
+/* ---------------- people ---------------- */
+function viewPeople() {
+  const q = UI.q.toLowerCase();
+  const ps = S.people.filter(p => (UI.show === 'all' || (UI.show === 'active' ? !p.archived : p.archived)) && (!q || [p.name, p.role, p.dept, p.manager, p.email].join(' ').toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+  return `<div class="page-head"><h1>People</h1><div class="actions"><button class="btn primary" onclick="personModal()">Add a person</button></div></div>
+  <div class="filterbar"><input type="search" id="pq" placeholder="Search names, roles, departments" value="${esc(UI.q)}"><div class="seg">${['active', 'archived', 'all'].map(k => `<button data-show="${k}" class="${UI.show === k ? 'on' : ''}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div></div>
+  <div class="card flush">${ps.length ? `<table class="tbl"><thead><tr><th>Name</th><th class="hide-s">Role</th><th class="hide-s">Start</th><th>Checklists</th><th class="hide-s">Certificates</th></tr></thead><tbody>${ps.map(p => { const ls = listsOf(p.id), cs = certsOf(p.id); const over = ls.reduce((s, l) => s + l.tasks.filter(t => taskState(t) === 'overdue').length, 0); const tot = ls.reduce((s, l) => s + l.tasks.length, 0), done = ls.reduce((s, l) => s + l.tasks.filter(t => t.done).length, 0); const cbad = cs.filter(c => certState(c) !== 'ok').length;
+    return `<tr data-href="#/person/${p.id}"><td><div class="pname">${avatar(p)}<div><b>${esc(p.name)}</b><div class="muted small">${esc([p.dept, p.manager && 'Reports to ' + p.manager].filter(Boolean).join(' · '))}</div></div></div></td><td class="hide-s">${esc(p.role)}</td><td class="hide-s nowrap">${fmtDate(p.start)}</td><td>${ls.length ? `<div class="mini">${bar(tot ? done / tot * 100 : 0)}<span class="small">${done}/${tot}</span>${over ? `<span class="due overdue small">${over} overdue</span>` : ''}</div>` : '<span class="muted small">None</span>'}</td><td class="hide-s">${cs.length ? `${cs.length}${cbad ? ` <span class="due soon small">${cbad} need attention</span>` : ''}` : '<span class="muted small">None</span>'}</td></tr>`; }).join('')}</tbody></table>` : `<p class="empty muted">${S.people.length ? 'No one matches.' : 'No people yet.'}</p>`}</div>`;
+}
+function personModal(id) {
+  const p = id ? person(id) : { name: '', email: '', role: '', dept: '', manager: '', start: today(), end: '', region: S.settings.region, notes: '' };
+  const depts = [...new Set(S.people.map(x => x.dept).filter(Boolean))], mgrs = [...new Set(S.people.map(x => x.manager).filter(Boolean).concat(S.people.map(x => x.name)))];
+  modal(`<h2>${id ? 'Edit person' : 'Add a person'}</h2><form id="pf">
+    <label class="fl">Full name<input name="name" required value="${esc(p.name)}" autocomplete="off"></label>
+    <div class="grid2"><label class="fl">Job title<input name="role" value="${esc(p.role)}"></label><label class="fl">Department<input name="dept" value="${esc(p.dept)}" list="dl-dept"></label></div>
+    <div class="grid2"><label class="fl">Manager<input name="manager" value="${esc(p.manager)}" list="dl-mgr"></label><label class="fl">Email<input name="email" type="email" value="${esc(p.email)}"></label></div>
+    <div class="grid3"><label class="fl">Start date<input name="start" type="date" value="${esc(p.start)}"></label><label class="fl">Last day <span class="muted small">(if leaving)</span><input name="end" type="date" value="${esc(p.end)}"></label><label class="fl">Country<select name="region"><option value="CA" ${p.region === 'CA' ? 'selected' : ''}>Canada</option><option value="US" ${p.region === 'US' ? 'selected' : ''}>United States</option><option value="" ${!p.region ? 'selected' : ''}>Other</option></select></label></div>
+    <label class="fl">Notes<textarea name="notes" rows="2">${esc(p.notes)}</textarea></label>
+    ${id ? '' : `<label class="fl">Start a checklist now<select name="tpl"><option value="">No checklist yet</option>${S.templates.map(t => `<option value="${t.id}" ${t.kind === 'onboarding' && (t.region === S.settings.region) && t.builtin ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`}
+    <datalist id="dl-dept">${depts.map(d => `<option value="${esc(d)}">`).join('')}</datalist><datalist id="dl-mgr">${mgrs.map(d => `<option value="${esc(d)}">`).join('')}</datalist>
+    <div class="dlg-btns"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">${id ? 'Save' : 'Add person'}</button></div></form>`, (d, close) => {
+    $('#pf', d).onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); if (!f.name.trim()) return;
+      const obj = id ? p : { id: uid(), created: Date.now() }; const tplId = f.tpl; delete f.tpl; Object.assign(obj, f, { name: f.name.trim() });
+      if (!id) S.people.push(obj);
+      if (id && p.start) for (const l of listsOf(id)) if (l.anchorFrom === 'start' && l.anchor !== obj.start && obj.start) shiftList(l, obj.start);
+      if (id && p.end) for (const l of listsOf(id)) if (l.anchorFrom === 'end' && l.anchor !== obj.end && obj.end) shiftList(l, obj.end);
+      close(); if (tplId) assign(obj.id, tplId); commit(); if (!id) go('person', obj.id); };
+  });
+}
+function shiftList(l, anchor) { const n = daysBetween(l.anchor, anchor); for (const t of l.tasks) if (!t.done && t.due) t.due = addDays(t.due, n); l.anchor = anchor; }
+function assign(pid, tid, anchorOverride) {
+  const p = person(pid), t = tpl(tid); if (!p || !t) return null;
+  const from = t.kind === 'offboarding' ? 'end' : t.kind === 'onboarding' ? 'start' : 'date';
+  const anchor = anchorOverride || (from === 'end' ? (p.end || today()) : from === 'start' ? (p.start || today()) : today());
+  const l = { id: uid(), personId: pid, templateId: tid, name: t.name, kind: t.kind, anchor, anchorFrom: from, created: Date.now(), tasks: t.tasks.map(x => ({ id: uid(), title: x.title, owner: x.owner, notes: x.notes || '', sign: !!x.sign, due: addDays(anchor, +x.due || 0), done: null, by: '', comment: '', signature: null, files: [] })) };
+  S.lists.push(l); return l;
+}
+function assignModal(pid) {
+  const p = person(pid);
+  modal(`<h2>Add a checklist for ${esc(p.name)}</h2><form id="af"><label class="fl">Template<select name="t">${S.templates.map(t => `<option value="${t.id}" data-kind="${t.kind}">${esc(t.name)} (${t.tasks.length} tasks)</option>`).join('')}</select></label>
+    <label class="fl"><span id="af-lab">Due dates count from</span><input type="date" name="anchor"></label><p class="muted small" id="af-hint"></p>
+    <div class="dlg-btns"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Add checklist</button></div></form>`, (d, close) => {
+    const sel = $('[name=t]', d), an = $('[name=anchor]', d);
+    const upd = () => { const k = tpl(sel.value).kind; an.value = k === 'offboarding' ? (p.end || today()) : k === 'onboarding' ? (p.start || today()) : today(); $('#af-lab', d).textContent = k === 'offboarding' ? 'Last day' : k === 'onboarding' ? 'Start date' : 'Due dates count from'; $('#af-hint', d).textContent = k === 'offboarding' && !p.end ? 'Tip: set their last day on the person first, or pick it here.' : ''; };
+    const def = S.templates.find(t => t.kind === (p.end ? 'offboarding' : 'onboarding') && (!t.region || t.region === p.region)); if (def) sel.value = def.id; upd(); sel.onchange = upd;
+    $('#af', d).onsubmit = e => { e.preventDefault(); if (!an.value) return; const l = assign(pid, sel.value, an.value); if (l.anchorFrom === 'end' && !p.end) p.end = an.value; close(); commit(); toast('Checklist added'); };
+  });
+}
+function viewPerson(id) {
+  const p = person(id); if (!p) return `<div class="card"><p>That person was not found. <a href="#/people">Back to people</a></p></div>`;
+  const ls = listsOf(id).sort((a, b) => b.created - a.created), cs = certsOf(id).sort((a, b) => (a.expires || '9').localeCompare(b.expires || '9'));
+  return `<a class="back" href="#/people">← People</a>
+  <div class="phead card">${avatar(p)}<div class="grow"><h1>${esc(p.name)}${p.archived ? ' <span class="tag">Archived</span>' : ''}</h1><div class="muted">${esc([p.role, p.dept].filter(Boolean).join(' · '))}</div>
+    <div class="facts">${p.start ? `<span><b>Start</b> ${fmtDate(p.start)}</span>` : ''}${p.end ? `<span><b>Last day</b> ${fmtDate(p.end)}</span>` : ''}${p.manager ? `<span><b>Manager</b> ${esc(p.manager)}</span>` : ''}${p.email ? `<span><b>Email</b> ${esc(p.email)}</span>` : ''}<span><b>Country</b> ${{ CA: 'Canada', US: 'United States' }[p.region] || 'Other'}</span></div>${p.notes ? `<p class="pnotes">${esc(p.notes)}</p>` : ''}</div>
+    <div class="actions vcol"><button class="btn" onclick="personModal('${id}')">Edit</button><button class="btn" onclick="toggleArchive('${id}')">${p.archived ? 'Restore' : 'Archive'}</button><button class="btn danger-text" onclick="delPerson('${id}')">Delete</button></div></div>
+  <div class="page-head"><h2>Checklists</h2><div class="actions"><button class="btn primary" onclick="assignModal('${id}')">Add a checklist</button>${ls.length ? `<button class="btn" onclick="printPerson('${id}')">Print sign-off record</button>` : ''}</div></div>
+  ${ls.length ? ls.map(listCard).join('') : `<div class="card"><p class="muted">No checklists yet. Add one from a template.</p></div>`}
+  <div class="page-head"><h2>Certificates and training</h2><div class="actions"><button class="btn" onclick="certModal(null,'${id}')">Add a certificate</button></div></div>
+  <div class="card flush">${cs.length ? certTable(cs, false) : '<p class="muted pad">First aid, WHMIS, forklift, licences, insurance, work permits. Add an expiry date and it shows up on the overview before it runs out.</p>'}</div>`;
+}
+function listCard(l) {
+  const g = progress(l);
+  return `<div class="card list ${l.closed ? 'closed' : ''}" id="l-${l.id}"><div class="lhead"><div class="grow"><h3>${esc(l.name)} <span class="kind">${KINDS[l.kind] || ''}</span></h3><div class="muted small">${l.anchorFrom === 'end' ? 'Last day' : l.anchorFrom === 'start' ? 'Start' : 'From'} ${fmtDate(l.anchor)} · ${g.d} of ${g.n} done</div>${bar(g.pct)}</div>
+    <div class="actions"><button class="ib" onclick="addTask('${l.id}')">+ Task</button><button class="ib" onclick="printList('${l.id}')">Print</button><button class="ib" onclick="moveList('${l.id}')">Change date</button><button class="ib" onclick="delList('${l.id}')">Remove</button></div></div>
+    <div class="tasks">${l.tasks.map((t, i) => [t, i]).sort((a, b) => (a[0].due || '9999').localeCompare(b[0].due || '9999') || a[1] - b[1]).map(([t]) => taskRow(l, t)).join('')}</div></div>`;
+}
+function taskRow(l, t) {
+  const st = taskState(t);
+  return `<div class="task ${st}" data-l="${l.id}" data-t="${t.id}"><button class="tick ${t.done ? 'on' : ''}" data-tick="${l.id}:${t.id}" aria-label="${t.done ? 'Mark not done' : 'Mark done'}">${t.done ? '✓' : ''}</button>
+    <div class="tmain"><div class="ttl">${esc(t.title)}</div>
+    <div class="tmeta">${ownerChip(t.owner)} ${dueBadge(t)}${t.done && t.by ? ` <span class="muted small">by ${esc(t.by)}</span>` : ''}${t.sign ? (t.signature ? ` <span class="signed" title="Signed">✍ Signed${t.signName ? ' by ' + esc(t.signName) : ''}</span>` : ' <span class="sig-need">✍ Needs signature</span>') : ''}${t.files.length ? ` <span class="small">📎 ${t.files.length}</span>` : ''}${t.comment ? ' <span class="small" title="Has a note">💬</span>' : ''}</div>
+    ${t.notes ? `<div class="tnote">${esc(t.notes)}</div>` : ''}</div>
+    <button class="ib more" data-open="${l.id}:${t.id}" aria-label="Details">Details</button></div>`;
+}
+function toggleTask(lid, tid) {
+  const l = list(lid), t = l.tasks.find(x => x.id === tid);
+  if (!t.done && t.sign && !t.signature) { taskModal(lid, tid, true); return; }
+  t.done = t.done ? null : Date.now(); if (t.done && !t.by) t.by = S.settings.me || ''; if (!t.done) t.by = '';
+  commit(); if (t.done && progress(l).pct === 100) toast(`“${l.name}” is complete`);
+}
+function taskModal(lid, tid, signNow) {
+  const l = list(lid), t = l.tasks.find(x => x.id === tid), p = person(l.personId);
+  modal(`<h2>${esc(t.title)}</h2><form id="tf">
+    <label class="fl">Task<input name="title" value="${esc(t.title)}"></label>
+    <div class="grid2"><label class="fl">Who does it<select name="owner">${OWNERS.concat(OWNERS.includes(t.owner) ? [] : [t.owner]).map(o => `<option ${o === t.owner ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label class="fl">Due<input type="date" name="due" value="${esc(t.due || '')}"></label></div>
+    ${t.notes ? `<p class="tnote">${esc(t.notes)}</p>` : ''}
+    <label class="fl">Note <span class="muted small">(what was done, document numbers, follow-ups)</span><textarea name="comment" rows="2">${esc(t.comment)}</textarea></label>
+    <div class="grid2"><label class="fl">Done on<input type="date" name="doneOn" value="${t.done ? ymd(new Date(t.done)) : ''}"></label><label class="fl">Done by<input name="by" value="${esc(t.by || S.settings.me || '')}"></label></div>
+    <label class="check"><input type="checkbox" name="sign" ${t.sign ? 'checked' : ''}> Needs a signature</label>
+    <div id="sigbox" ${t.sign ? '' : 'hidden'}>${t.signature ? `<div class="sigview"><img src="${t.signature}" alt="Signature"><div class="small muted">Signed by ${esc(t.signName || '')} on ${fmtTs(t.signedAt)}</div><button type="button" class="ib" id="sig-clear">Sign again</button></div>` : sigPadHTML(t.owner === 'Employee' ? p.name : (S.settings.me || ''))}</div>
+    <div class="files"><div class="fl" style="margin:0">Attachments</div><div id="flist">${t.files.map(f => `<div class="file"><button type="button" class="link" data-fopen="${f.id}">📎 ${esc(f.name)}</button><span class="muted small">${fmtSize(f.size)}</span><button type="button" class="ib" data-fdel="${f.id}">Remove</button></div>`).join('') || '<span class="muted small">None</span>'}</div><label class="btn sm">Attach a file<input type="file" id="fadd" multiple hidden></label></div>
+    <div class="dlg-btns"><button type="button" class="btn danger-text" id="t-del">Delete task</button><span class="grow"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">${t.done ? 'Save' : 'Mark done'}</button><button type="button" class="btn" id="t-save">Save</button></div></form>`, (d, close) => {
+    let pad = $('#sigpad', d) && sigPad($('#sigpad', d));
+    $('[name=sign]', d).onchange = e => { $('#sigbox', d).hidden = !e.target.checked; };
+    const cl = $('#sig-clear', d); if (cl) cl.onclick = () => { $('#sigbox', d).innerHTML = sigPadHTML(t.signName || ''); pad = sigPad($('#sigpad', d)); t._resign = true; };
+    $('#fadd', d).onchange = async e => { for (const f of e.target.files) { if (f.size > 25e6) { toast(`${f.name} is over 25 MB and was not attached`); continue; } const id = uid(); const ok = await Store.putFile({ id, name: f.name, type: f.type, size: f.size, blob: f }); if (ok) t.files.push({ id, name: f.name, size: f.size, type: f.type }); else toast('Could not store that file. Storage may be full.'); } persistNow(); $('#flist', d).innerHTML = t.files.map(f => `<div class="file"><button type="button" class="link" data-fopen="${f.id}">📎 ${esc(f.name)}</button><span class="muted small">${fmtSize(f.size)}</span><button type="button" class="ib" data-fdel="${f.id}">Remove</button></div>`).join(''); };
+    $('#flist', d).onclick = async e => { const o = e.target.closest('[data-fopen]'), x = e.target.closest('[data-fdel]'); if (o) { const f = await Store.getFile(o.dataset.fopen); if (f) download(f.name, f.blob); else toast('File not found'); } if (x && await confirmInline(x)) { await Store.delFile(x.dataset.fdel); t.files = t.files.filter(f => f.id !== x.dataset.fdel); x.closest('.file').remove(); persistNow(); } };
+    $('#t-del', d).onclick = async () => { close(); if (await confirmBox(`Delete the task “${esc(t.title)}”?`)) { t.files.forEach(f => Store.delFile(f.id)); l.tasks = l.tasks.filter(x => x !== t); commit(); } };
+    const save = markDone => { const f = Object.fromEntries(new FormData($('#tf', d)));
+      if (f.sign && pad && !pad.empty()) { t.signature = pad.data(); t.signName = ($('#signame', d).value || '').trim(); t.signedAt = Date.now(); }
+      if (markDone && f.sign && !t.signature) { toast('Please sign in the box first, or untick “Needs a signature”.'); return; }
+      Object.assign(t, { title: f.title.trim() || t.title, owner: f.owner, due: f.due, comment: f.comment, sign: !!f.sign, by: f.by.trim() });
+      if (f.doneOn) { const dd = parseYmd(f.doneOn); const prev = t.done ? new Date(t.done) : new Date(); dd.setHours(prev.getHours(), prev.getMinutes()); t.done = dd.getTime(); } else if (!markDone) t.done = null;
+      if (markDone && !t.done) t.done = Date.now();
+      close(); commit(); };
+    $('#tf', d).onsubmit = e => { e.preventDefault(); save(true); }; $('#t-save', d).onclick = () => save(false);
+    if (t.done) $('#t-save', d).hidden = true;
+    if (signNow) setTimeout(() => $('#sigpad', d) && $('#sigpad', d).scrollIntoView({ block: 'center' }), 50);
+  }, null, true);
+}
+function confirmInline(btn) { if (btn.dataset.sure) return Promise.resolve(true); btn.dataset.sure = 1; btn.textContent = 'Click again to remove'; return Promise.resolve(false); }
+function sigPadHTML(name) { return `<div class="sig"><canvas id="sigpad" width="560" height="150"></canvas><div class="sigbar"><input id="signame" placeholder="Name of the person signing" value="${esc(name)}"><button type="button" class="ib" id="sig-x">Clear</button></div><div class="muted small">Sign with a mouse, finger or stylus.</div></div>`; }
+function sigPad(cv) {
+  const ctx = cv.getContext('2d'); let drawing = false, last = null, empty = true;
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111827';
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); last = pos(e); ctx.beginPath(); ctx.arc(last[0], last[1], 1.1, 0, 7); ctx.fillStyle = '#111827'; ctx.fill(); empty = false; });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; });
+  const up = () => { drawing = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const x = cv.parentElement.querySelector('#sig-x'); if (x) x.onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); empty = true; };
+  return { empty: () => empty, data: () => { // crop to the ink
+    const img = ctx.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (img[(y * cv.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const pad = 6; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(cv.width, x1 + pad); y1 = Math.min(cv.height, y1 + pad);
+    const c2 = document.createElement('canvas'); c2.width = Math.max(1, x1 - x0); c2.height = Math.max(1, y1 - y0); c2.getContext('2d').drawImage(cv, x0, y0, c2.width, c2.height, 0, 0, c2.width, c2.height); return c2.toDataURL('image/png'); } };
+}
+function addTask(lid) { const l = list(lid); const t = { id: uid(), title: 'New task', owner: 'HR', notes: '', sign: false, due: today(), done: null, by: '', comment: '', signature: null, files: [] }; l.tasks.push(t); commit(); taskModal(lid, t.id); setTimeout(() => { const i = $('#tf [name=title]'); if (i) i.select(); }, 40); }
+function moveList(lid) { const l = list(lid); modal(`<h2>Change the date for “${esc(l.name)}”</h2><form id="mf"><label class="fl">${l.anchorFrom === 'end' ? 'Last day' : l.anchorFrom === 'start' ? 'Start date' : 'Count from'}<input type="date" name="d" value="${l.anchor}" required></label><p class="muted small">Due dates of tasks that aren't done move by the same number of days.</p><div class="dlg-btns"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Move dates</button></div></form>`, (d, close) => { $('#mf', d).onsubmit = e => { e.preventDefault(); const v = e.target.d.value; shiftList(l, v); const p = person(l.personId); if (l.anchorFrom === 'start') p.start = v; if (l.anchorFrom === 'end') p.end = v; close(); commit(); }; }); }
+async function delList(lid) { const l = list(lid); if (!(await confirmBox(`Remove the checklist “${esc(l.name)}” and its sign-offs and attachments?`, 'Remove'))) return; l.tasks.forEach(t => t.files.forEach(f => Store.delFile(f.id))); S.lists = S.lists.filter(x => x !== l); commit(); }
+function toggleArchive(id) { const p = person(id); p.archived = !p.archived; commit(); toast(p.archived ? 'Archived. Their records are kept.' : 'Restored'); }
+async function delPerson(id) { const p = person(id); if (!(await confirmBox(`Delete ${esc(p.name)} with all their checklists, sign-offs, certificates and attachments? Archiving keeps the records instead.`))) return;
+  listsOf(id).forEach(l => l.tasks.forEach(t => t.files.forEach(f => Store.delFile(f.id)))); certsOf(id).forEach(c => (c.files || []).forEach(f => Store.delFile(f.id)));
+  S.lists = S.lists.filter(l => l.personId !== id); S.certs = S.certs.filter(c => c.personId !== id); S.people = S.people.filter(x => x !== p); commit(); go('people'); }
+
+/* ---------------- certificates ---------------- */
+const CERT_SUGGEST = ['First aid and CPR', 'WHMIS', 'Fall protection', 'Forklift operator', 'Food handler', 'Driver’s licence', 'Criminal record check', 'Work permit', 'Professional licence', 'Liability insurance', 'Hazard communication', 'OSHA 10', 'Confined space', 'Harassment prevention training'];
+function certTable(cs, withPerson) {
+  return `<table class="tbl"><thead><tr>${withPerson ? '<th>Person</th>' : ''}<th>Certificate</th><th class="hide-s">Issued</th><th>Expires</th><th></th></tr></thead><tbody>${cs.map(c => { const st = certState(c), p = person(c.personId); return `<tr class="c-${st}" data-cert="${c.id}">${withPerson ? `<td><a href="#/person/${p.id}">${esc(p.name)}</a></td>` : ''}<td><b>${esc(c.name)}</b>${c.number ? `<div class="muted small">${esc(c.number)}</div>` : ''}${(c.files || []).length ? ` <span class="small">📎 ${c.files.length}</span>` : ''}</td><td class="hide-s nowrap">${fmtDate(c.issued)}</td><td class="nowrap">${c.expires ? `<span class="due ${st === 'expired' ? 'overdue' : st === 'soon' ? 'soon' : 'ok'}">${fmtDate(c.expires)}</span> <span class="muted small">${rel(c.expires)}</span>` : '<span class="muted">No expiry</span>'}</td><td class="r"><button class="ib" data-cedit="${c.id}">Edit</button></td></tr>`; }).join('')}</tbody></table>`;
+}
+function viewCerts() {
+  const f = UI.certFilter; let cs = S.certs.filter(c => person(c.personId) && !person(c.personId).archived);
+  if (f !== 'all') cs = cs.filter(c => f === 'attention' ? certState(c) !== 'ok' : certState(c) === f);
+  cs.sort((a, b) => (a.expires || '9999').localeCompare(b.expires || '9999'));
+  return `<div class="page-head"><h1>Certificates and training</h1><div class="actions"><button class="btn primary" onclick="certModal()">Add a certificate</button><button class="btn" onclick="exportCertsCSV()">Export (CSV)</button></div></div>
+  <div class="filterbar"><div class="seg">${[['all', 'All'], ['attention', 'Needs attention'], ['expired', 'Expired'], ['soon', `Expiring within ${S.settings.alert} days`]].map(([k, n]) => `<button data-cf="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+  <div class="card flush">${cs.length ? certTable(cs, true) : `<p class="muted pad">${S.certs.length ? 'Nothing here.' : 'No certificates yet. Add first aid, safety training, licences or insurance with their expiry dates.'}</p>`}</div>`;
+}
+function certModal(id, pid) {
+  if (!S.people.length) { toast('Add a person first'); return; }
+  const c = id ? S.certs.find(x => x.id === id) : { personId: pid || '', name: '', number: '', issued: '', expires: '', notes: '', files: [] };
+  const pendingFiles = [];
+  modal(`<h2>${id ? 'Edit certificate' : 'Add a certificate'}</h2><form id="cf">
+    <label class="fl">Person<select name="personId">${S.people.filter(p => !p.archived || p.id === c.personId).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${p.id}" ${p.id === c.personId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+    <label class="fl">Certificate, training or licence<input name="name" required list="dl-cert" value="${esc(c.name)}"></label><datalist id="dl-cert">${CERT_SUGGEST.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <label class="fl">Number or provider <span class="muted small">(optional)</span><input name="number" value="${esc(c.number)}"></label>
+    <div class="grid2"><label class="fl">Issued<input type="date" name="issued" value="${esc(c.issued)}"></label><label class="fl">Expires<input type="date" name="expires" value="${esc(c.expires)}"></label></div>
+    <div class="quick small muted">Valid for: ${[1, 2, 3, 5].map(y => `<button type="button" class="link" data-y="${y}">${y} year${y > 1 ? 's' : ''}</button>`).join(' · ')}</div>
+    <label class="fl">Notes<textarea name="notes" rows="2">${esc(c.notes)}</textarea></label>
+    <div class="files"><div id="cflist">${(c.files || []).map(f => `<div class="file"><button type="button" class="link" data-fopen="${f.id}">📎 ${esc(f.name)}</button><span class="muted small">${fmtSize(f.size)}</span></div>`).join('')}</div><label class="btn sm">Attach a copy<input type="file" id="cfadd" multiple hidden></label></div>
+    <div class="dlg-btns">${id ? '<button type="button" class="btn danger-text" id="c-del">Delete</button>' : ''}<span class="grow"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save</button></div></form>`, (d, close) => {
+    d.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { const is = $('[name=issued]', d); if (!is.value) is.value = today(); const x = parseYmd(is.value); x.setFullYear(x.getFullYear() + +b.dataset.y); $('[name=expires]', d).value = ymd(x); });
+    $('#cfadd', d).onchange = e => { for (const f of e.target.files) { pendingFiles.push(f); $('#cflist', d).insertAdjacentHTML('beforeend', `<div class="file">📎 ${esc(f.name)} <span class="muted small">${fmtSize(f.size)}</span></div>`); } };
+    $('#cflist', d).onclick = async e => { const o = e.target.closest('[data-fopen]'); if (o) { const f = await Store.getFile(o.dataset.fopen); f && download(f.name, f.blob); } };
+    if (id) $('#c-del', d).onclick = async () => { close(); if (await confirmBox(`Delete “${esc(c.name)}”?`)) { (c.files || []).forEach(f => Store.delFile(f.id)); S.certs = S.certs.filter(x => x !== c); commit(); } };
+    $('#cf', d).onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const obj = id ? c : { id: uid(), files: [] };
+      Object.assign(obj, f, { name: f.name.trim() }); if (!id) S.certs.push(obj);
+      for (const file of pendingFiles) { const fid = uid(); if (await Store.putFile({ id: fid, name: file.name, type: file.type, size: file.size, blob: file })) obj.files.push({ id: fid, name: file.name, size: file.size, type: file.type }); }
+      close(); commit(); };
+  });
+}
+
+/* ---------------- templates ---------------- */
+function viewTemplates() {
+  return `<div class="page-head"><h1>Templates</h1><div class="actions"><button class="btn primary" onclick="newTemplate()">New template</button></div></div>
+  <p class="muted">A template is the list of tasks a checklist starts with. Each task's due date is set as a number of days before or after the person's start date (or last day, for offboarding). Edit these to match your company. Changing a template doesn't change checklists already given out.</p>
+  <div class="tgrid">${S.templates.map(t => `<a class="card tcard" href="#/template/${t.id}"><div class="kind">${KINDS[t.kind]}${t.region ? ' · ' + ({ CA: 'Canada', US: 'United States' }[t.region]) : ''}</div><h3>${esc(t.name)}</h3><div class="muted small">${t.tasks.length} tasks · ${t.tasks.filter(x => x.sign).length} sign-offs · used ${S.lists.filter(l => l.templateId === t.id).length} times</div></a>`).join('')}</div>
+  <p class="muted small disclaimer">The starter templates are general checklists, not legal advice. Rules differ by province, territory and state and change over time, so check them against the official sources for where you operate.</p>`;
+}
+function newTemplate() { const t = { id: uid(), name: 'New checklist', kind: 'onboarding', region: '', tasks: [{ id: uid(), title: '', owner: 'HR', due: 0, notes: '', sign: false }] }; S.templates.push(t); commit(); go('template', t.id); }
+function viewTemplate(id) {
+  const t = tpl(id); if (!t) return `<div class="card"><p>Template not found. <a href="#/templates">Back</a></p></div>`;
+  return `<a class="back" href="#/templates">← Templates</a>
+  <div class="card"><div class="grid3"><label class="fl">Name<input id="tn" value="${esc(t.name)}"></label><label class="fl">Kind<select id="tk">${Object.entries(KINDS).map(([k, n]) => `<option value="${k}" ${t.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="fl">Country<select id="tr"><option value="" ${!t.region ? 'selected' : ''}>Any</option><option value="CA" ${t.region === 'CA' ? 'selected' : ''}>Canada</option><option value="US" ${t.region === 'US' ? 'selected' : ''}>United States</option></select></label></div>
+  <p class="muted small">Due dates count from the ${t.kind === 'offboarding' ? 'last day' : t.kind === 'onboarding' ? 'start date' : 'date you pick when giving out the checklist'}. Use a minus number for days before.</p>
+  <div class="ted"><div class="ted-h"><span></span><span>Task</span><span>Who</span><span>Due (days)</span><span title="Needs a signature">Sign</span><span></span></div>
+  ${t.tasks.map((x, i) => `<div class="ted-r" data-i="${i}"><span class="mv"><button class="ib" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="ib" data-down="${i}" ${i < t.tasks.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button></span>
+    <div><input data-f="title" value="${esc(x.title)}" placeholder="What needs to happen"><input data-f="notes" class="tnotes" value="${esc(x.notes || '')}" placeholder="Guidance shown with the task (optional)"></div>
+    <select data-f="owner">${OWNERS.concat(OWNERS.includes(x.owner) ? [] : [x.owner]).map(o => `<option ${o === x.owner ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
+    <div class="dd"><input data-f="due" type="number" step="1" value="${+x.due || 0}"><span class="muted small">${offsetLabel(+x.due || 0, t.kind)}</span></div>
+    <input type="checkbox" data-f="sign" ${x.sign ? 'checked' : ''} aria-label="Needs a signature">
+    <button class="ib" data-del="${i}" aria-label="Delete task">✕</button></div>`).join('')}</div>
+  <div class="actions" style="margin-top:12px"><button class="btn" id="tadd">+ Add a task</button><span class="grow"></span><button class="btn" onclick="dupTemplate('${id}')">Duplicate</button><button class="btn danger-text" onclick="delTemplate('${id}')">Delete template</button></div></div>`;
+}
+function bindTemplateEditor(e) {
+  const r = route(); if (r.v !== 'template') return; const t = tpl(r.id); if (!t) return;
+  const el = e.target;
+  if (el.id === 'tn') { t.name = el.value.trim() || 'Untitled'; save(); return; }
+  if (el.id === 'tk') { t.kind = el.value; commit(); return; } if (el.id === 'tr') { t.region = el.value; commit(); return; }
+  const row = el.closest('.ted-r'); if (!row || !el.dataset.f) return; const x = t.tasks[+row.dataset.i];
+  if (el.dataset.f === 'sign') x.sign = el.checked; else if (el.dataset.f === 'due') { x.due = Math.round(+el.value || 0); const lab = el.parentElement.querySelector('span'); lab.textContent = offsetLabel(x.due, t.kind); } else x[el.dataset.f] = el.value;
+  save();
+}
+function dupTemplate(id) { const t = JSON.parse(JSON.stringify(tpl(id))); t.id = uid(); t.name += ' (copy)'; t.builtin = false; t.tasks.forEach(x => x.id = uid()); S.templates.push(t); commit(); go('template', t.id); }
+async function delTemplate(id) { const t = tpl(id); if (!(await confirmBox(`Delete the template “${esc(t.name)}”? Checklists already given out are kept.`))) return; S.templates = S.templates.filter(x => x !== t); commit(); go('templates'); }
+
+/* ---------------- settings ---------------- */
+function viewSettings() {
+  const s = S.settings;
+  return `<div class="page-head"><h1>Settings</h1></div>
+  <div class="card"><h2>Your details</h2><div class="grid2"><label class="fl">Company name <span class="muted small">(on printed records)</span><input id="s-company" value="${esc(s.company)}"></label><label class="fl">Your name <span class="muted small">(filled in as “done by”)</span><input id="s-me" value="${esc(s.me)}"></label></div>
+  <div class="grid2"><label class="fl">Country for new people<select id="s-region"><option value="CA" ${s.region === 'CA' ? 'selected' : ''}>Canada</option><option value="US" ${s.region === 'US' ? 'selected' : ''}>United States</option><option value="" ${!s.region ? 'selected' : ''}>Other</option></select></label><label class="fl">Warn about certificates expiring within<select id="s-alert">${[30, 60, 90, 120].map(n => `<option value="${n}" ${+s.alert === n ? 'selected' : ''}>${n} days</option>`).join('')}</select></label></div></div>
+  <div class="card"><h2>Back up and move</h2><p class="muted">Everything is stored in this browser only. Download a backup now and then, and to move to another computer. Backups include signatures and attachments.</p>
+  <div class="actions"><button class="btn primary" onclick="backup()">Download backup</button><label class="btn">Restore from backup<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn" onclick="exportTasksCSV()">All tasks (CSV)</button><button class="btn" onclick="exportCertsCSV()">Certificates (CSV)</button><button class="btn" onclick="exportICS()">Due dates to calendar (.ics)</button></div><p class="muted small" id="usage"></p></div>
+  <div class="card"><h2>Templates</h2><div class="actions"><button class="btn" onclick="restoreStarters()">Add back the starter templates</button>${S.people.some(p => p.sample) ? '<button class="btn danger-text" onclick="clearSample()">Remove sample data</button>' : '<button class="btn" onclick="loadSample()">Add sample data</button>'}</div></div>
+  <div class="card"><h2>Start over</h2><button class="btn danger-text" onclick="wipe()">Delete everything</button></div>`;
+}
+
+/* ---------------- export, backup ---------------- */
+function exportTasksCSV() {
+  const rows = [['Person', 'Job title', 'Department', 'Checklist', 'Task', 'Who', 'Due', 'Status', 'Done on', 'Done by', 'Signed by', 'Signed on', 'Note']];
+  for (const l of S.lists) { const p = person(l.personId); if (!p) continue; for (const t of l.tasks) rows.push([p.name, p.role, p.dept, l.name, t.title, t.owner, t.due, { done: 'Done', overdue: 'Overdue', soon: 'Due soon', open: 'Open' }[taskState(t)], t.done ? ymd(new Date(t.done)) : '', t.by, t.signature ? t.signName : '', t.signedAt ? ymd(new Date(t.signedAt)) : '', t.comment]); }
+  download(`Checklist tasks ${today()}.csv`, toCSV(rows), 'text/csv');
+}
+function exportCertsCSV() { const rows = [['Person', 'Certificate', 'Number or provider', 'Issued', 'Expires', 'Status', 'Notes']]; for (const c of S.certs) { const p = person(c.personId); if (p) rows.push([p.name, c.name, c.number, c.issued, c.expires, { ok: 'Current', soon: 'Expiring soon', expired: 'Expired' }[certState(c)], c.notes]); } download(`Certificates ${today()}.csv`, toCSV(rows), 'text/csv'); }
+function exportICS() {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', icsEsc = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const ev = (uidv, date, sum, desc) => ['BEGIN:VEVENT', `UID:${uidv}@onboarding-checklists`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(date, 1).replace(/-/g, '')}`, `SUMMARY:${icsEsc(sum)}`, `DESCRIPTION:${icsEsc(desc)}`, 'END:VEVENT'].join('\r\n');
+  const evs = openTasks().filter(x => x.t.due).map(({ t, l, p }) => ev(t.id, t.due, `${p.name}: ${t.title}`, `${l.name} · ${t.owner}`));
+  for (const c of S.certs) { const p = person(c.personId); if (p && !p.archived && c.expires) evs.push(ev(c.id, c.expires, `${p.name}: ${c.name} expires`, c.number || '')); }
+  download('Checklist due dates.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Onboarding Checklists//EN', ...evs, 'END:VCALENDAR'].join('\r\n'), 'text/calendar');
+  toast(`${evs.length} dates exported`);
+}
+const blobToB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(b); });
+async function backup() {
+  const files = await Store.allFiles(); const out = [];
+  for (const f of files) out.push({ id: f.id, name: f.name, type: f.type, size: f.size, b64: await blobToB64(f.blob) });
+  download(`Checklists backup ${today()}.json`, JSON.stringify({ app: 'onboarding-checklists', version: 1, saved: new Date().toISOString(), state: S, files: out }), 'application/json');
+}
+async function restore(file) {
+  let j; try { j = JSON.parse(await file.text()); } catch (e) { toast("That file isn't a backup from this app"); return; }
+  if (j.app !== 'onboarding-checklists' || !j.state) { toast("That file isn't a backup from this app"); return; }
+  if (!(await confirmBox(`Replace everything here with the backup from ${esc(fmtTs(Date.parse(j.saved)) || 'that file')}? It has ${j.state.people.length} people and ${j.state.lists.length} checklists.`, 'Replace'))) return;
+  for (const f of await Store.allFiles()) await Store.delFile(f.id);
+  for (const f of j.files || []) { const bin = atob(f.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); await Store.putFile({ id: f.id, name: f.name, type: f.type, size: f.size, blob: new Blob([u], { type: f.type }) }); }
+  S = migrate(j.state); await persistNow(); render(); toast('Backup restored');
+}
+function restoreStarters() { const have = new Set(S.templates.map(t => t.name)); const add = starterTemplates().filter(t => !have.has(t.name)); S.templates.push(...add); commit(); toast(add.length ? `Added ${add.length} templates` : 'The starter templates are already here'); }
+async function wipe() { if (!(await confirmBox('Delete all people, checklists, certificates, templates and attachments from this browser?', 'Delete everything'))) return; for (const f of await Store.allFiles()) await Store.delFile(f.id); S = defaultState(); S.templates = starterTemplates(); S.seeded = true; commit(); go('dash'); }
+
+/* ---------------- printing ---------------- */
+function printRecord(p, ls) {
+  const co = S.settings.company;
+  $('#print-root').innerHTML = ls.map(l => { const g = progress(l); return `<section class="ps">
+    <div class="ph"><div><div class="pco">${esc(co)}</div><h1>${esc(l.name)}</h1></div><div class="pc">Printed ${fmtTs(Date.now())}</div></div>
+    <table class="pmeta"><tr><td><b>Name</b></td><td>${esc(p.name)}</td><td><b>Job title</b></td><td>${esc(p.role)}</td></tr><tr><td><b>Department</b></td><td>${esc(p.dept)}</td><td><b>Manager</b></td><td>${esc(p.manager)}</td></tr><tr><td><b>${l.anchorFrom === 'end' ? 'Last day' : 'Start date'}</b></td><td>${fmtDate(l.anchor)}</td><td><b>Completed</b></td><td>${g.d} of ${g.n} tasks</td></tr></table>
+    <table class="ptasks"><thead><tr><th style="width:24px"></th><th>Task</th><th>Who</th><th>Due</th><th>Done</th><th>By</th><th>Signature</th></tr></thead><tbody>${l.tasks.map(t => `<tr><td class="c">${t.done ? '☑' : '☐'}</td><td>${esc(t.title)}${t.comment ? `<div class="pc">${esc(t.comment)}</div>` : ''}</td><td>${esc(t.owner)}</td><td class="nowrap">${fmtDate(t.due, { month: 'short', day: 'numeric', year: 'numeric' })}</td><td class="nowrap">${fmtTs(t.done)}</td><td>${esc(t.by)}</td><td>${t.signature ? `<img src="${t.signature}" alt=""><div class="pc">${esc(t.signName || '')}</div>` : t.sign ? '<div class="sigline"></div>' : ''}</td></tr>`).join('')}</tbody></table>
+    <table class="psign"><tr><td>Employee signature and date</td><td>Manager signature and date</td></tr></table></section>`; }).join('');
+  window.print();
+}
+function printList(lid) { const l = list(lid); printRecord(person(l.personId), [l]); }
+function printPerson(pid) { printRecord(person(pid), listsOf(pid).sort((a, b) => a.created - b.created)); }
+
+/* ---------------- sample data ---------------- */
+function loadSample() {
+  const reg = S.settings.region === 'US' ? 'US' : 'CA';
+  const onb = S.templates.find(t => t.builtin && t.kind === 'onboarding' && t.region === reg) || S.templates.find(t => t.kind === 'onboarding'), off = S.templates.find(t => t.kind === 'offboarding'), ann = S.templates.find(t => t.kind === 'compliance');
+  const mk = (name, role, dept, manager, start, end) => { const p = { id: uid(), name, role, dept, manager, email: name.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.com', start, end: end || '', region: reg, notes: '', sample: true, created: Date.now() }; S.people.push(p); return p; };
+  const a = mk('Priya Sharma', 'Site supervisor', 'Operations', 'Daniel Okafor', addDays(today(), 4));
+  const b = mk('Marcus Lee', 'Bookkeeper', 'Finance', 'Daniel Okafor', addDays(today(), -12));
+  const c = mk('Sofia Martins', 'Customer service', 'Support', 'Hannah Wright', '2023-03-06', addDays(today(), 6));
+  const d = mk('Daniel Okafor', 'Operations manager', 'Operations', '', '2019-09-03');
+  const la = onb && assign(a.id, onb.id); const lb = onb && assign(b.id, onb.id); const lc = off && assign(c.id, off.id); const ld = ann && assign(d.id, ann.id, addDays(today(), -20));
+  const doneUpTo = (l, n, signAll) => l && l.tasks.slice(0, n).forEach((t, i) => { t.done = Date.now() - (n - i) * DAY; t.by = 'Hannah Wright'; if (t.sign) { t.signature = SAMPLE_SIG; t.signName = t.owner === 'Employee' ? person(l.personId).name : 'Hannah Wright'; t.signedAt = t.done; } });
+  doneUpTo(la, 3); doneUpTo(lb, 8); doneUpTo(lc, 1); doneUpTo(ld, 3);
+  S.lists.filter(l => l.personId === a.id || l.personId === b.id || l.personId === c.id || l.personId === d.id).forEach(l => l.sample = true);
+  const cert = (p, name, issued, expires, number = '') => S.certs.push({ id: uid(), personId: p.id, name, number, issued, expires, notes: '', files: [], sample: true });
+  cert(d, 'First aid and CPR', addDays(today(), -1080), addDays(today(), 15), 'Red Cross'); cert(d, reg === 'CA' ? 'WHMIS' : 'Hazard communication', addDays(today(), -400), addDays(today(), -35));
+  cert(b, 'Professional licence', '2024-05-01', addDays(today(), 300)); cert(a, 'Fall protection', addDays(today(), -200), addDays(today(), 895)); cert(a, 'Forklift operator', addDays(today(), -1050), addDays(today(), 45));
+  commit(); toast('Sample data added. Remove it any time in Settings.');
+}
+function clearSample() { const ids = new Set(S.people.filter(p => p.sample).map(p => p.id)); S.people = S.people.filter(p => !p.sample); S.lists = S.lists.filter(l => !ids.has(l.personId)); S.certs = S.certs.filter(c => !ids.has(c.personId)); commit(); toast('Sample data removed'); }
+const SAMPLE_SIG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="44"><path d="M6 32c10-22 16-24 18-8s6 10 12-6 10-6 12 4 8 2 14-10 6 18 14 12 10-12 18-6 12 8 20 2 14-6 24-4" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/></svg>');
+
+/* ---------------- start ---------------- */
+function bindMain() {
+  const main = $('#main');
+  main.addEventListener('click', e => {
+    const tk = e.target.closest('[data-tick]'); if (tk) { const [l, t] = tk.dataset.tick.split(':'); toggleTask(l, t); return; }
+    const op = e.target.closest('[data-open]'); if (op) { const [l, t] = op.dataset.open.split(':'); taskModal(l, t); return; }
+    const tr = e.target.closest('.task .tmain'); if (tr) { const r = tr.closest('.task'); taskModal(r.dataset.l, r.dataset.t); return; }
+    const href = e.target.closest('tr[data-href]'); if (href && !e.target.closest('a,button')) { location.hash = href.dataset.href; return; }
+    const sh = e.target.closest('[data-show]'); if (sh) { UI.show = sh.dataset.show; render(); return; }
+    const cf = e.target.closest('[data-cf]'); if (cf) { UI.certFilter = cf.dataset.cf; render(); return; }
+    const ce = e.target.closest('[data-cedit]'); if (ce) { certModal(ce.dataset.cedit); return; }
+    const r = route();
+    if (r.v === 'template') { const t = tpl(r.id); const up = e.target.closest('[data-up]'), dn = e.target.closest('[data-down]'), del = e.target.closest('[data-del]');
+      if (up) { const i = +up.dataset.up; [t.tasks[i - 1], t.tasks[i]] = [t.tasks[i], t.tasks[i - 1]]; commit(); }
+      if (dn) { const i = +dn.dataset.down; [t.tasks[i + 1], t.tasks[i]] = [t.tasks[i], t.tasks[i + 1]]; commit(); }
+      if (del) { t.tasks.splice(+del.dataset.del, 1); commit(); }
+      if (e.target.id === 'tadd') { t.tasks.push({ id: uid(), title: '', owner: 'HR', due: t.tasks.length ? t.tasks[t.tasks.length - 1].due : 0, notes: '', sign: false }); commit(); setTimeout(() => { const ins = $$('.ted-r [data-f=title]'); ins[ins.length - 1].focus(); }, 20); } }
+  });
+  main.addEventListener('input', e => { if (e.target.id === 'pq') { UI.q = e.target.value; render.keep = false; const pos = e.target.selectionStart; render(); const i = $('#pq'); i.focus(); i.setSelectionRange(pos, pos); } });
+  main.addEventListener('change', e => {
+    const id = e.target.id;
+    if (id.startsWith('s-')) { const k = id.slice(2); S.settings[k] = k === 'alert' ? +e.target.value : e.target.value; save(); return; }
+    if (id === 'restore') { const f = e.target.files[0]; if (f) restore(f); e.target.value = ''; return; }
+    bindTemplateEditor(e);
+  });
+}
+async function boot() {
+  await Store.open();
+  S = migrate(await Store.get());
+  if (!S.seeded) { S.templates = starterTemplates(); S.seeded = true; persistNow(); }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
+  try { bc = new BroadcastChannel('onboarding-checklists'); bc.onmessage = async () => { S = migrate(await Store.get()); render(); }; } catch (e) { }
+  window.addEventListener('hashchange', () => { render.keep = false; render(); });
+  window.addEventListener('pagehide', () => { if (saveT) persistNow(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && saveT) persistNow(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.cancel) modal.cancel(); });
+  bindMain();
+  if (!Store.db) toast('This browser blocks its database, so a simpler store is used and attachments last only until you close the tab.', 6000);
+  render();
+  setInterval(() => { if (render.day !== today()) { render.day = today(); if (!$('#modal').classList.contains('show')) render(); } }, 60000); render.day = today();
+}
+boot();
+</script>
+</body>
+</html>
